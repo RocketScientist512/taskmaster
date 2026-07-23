@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — TaskMaster</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#feed">Skip to your notes</a>
+
+  <header class="appbar">
+    <div class="appbar__inner">
+      <a class="brand" href="/home">
+        <span class="brand__mark" aria-hidden="true">T</span>
+        TaskMaster
+      </a>
+      <input class="appbar__search" type="search" id="search" placeholder="Search your notes" aria-label="Search your notes">
+      <div class="appbar__right">
+        <span class="appbar__name">Ada Lovelace</span>
+        <span class="avatar" aria-hidden="true">AL</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- Left rail: create a note -->
+    <aside class="rail">
+      <section class="panel">
+        <h2 class="panel__title">New note</h2>
+        <p class="panel__sub">Heading first — it forces the thought into focus.</p>
+
+        <form id="composer" novalidate>
+          <label class="composer__field">
+            <span class="composer__label">Note heading</span>
+            <input class="composer__input" type="text" id="note-heading" name="heading"
+                   placeholder="What is this about?" maxlength="80" autocomplete="off">
+            <span class="composer__meta"><span></span><span id="heading-count">0/80</span></span>
+          </label>
+
+          <label class="composer__field">
+            <span class="composer__label">Content</span>
+            <textarea class="composer__textarea" id="note-content" name="content"
+                      placeholder="The details, the next step, the thing you will forget by Thursday."
+                      maxlength="800"></textarea>
+            <span class="composer__meta"><span></span><span id="content-count">0/800</span></span>
+          </label>
+
+          <p class="composer__error" id="composer-error" role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Post note</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="side__title">Filter feed</h2>
+        <div class="filters" id="filters">
+          <button class="filter is-active" type="button" data-filter="all">
+            All notes <span class="filter__count" data-count="all">0</span>
+          </button>
+          <button class="filter" type="button" data-filter="today">
+            Posted today <span class="filter__count" data-count="today">0</span>
+          </button>
+          <button class="filter" type="button" data-filter="edited">
+            Edited <span class="filter__count" data-count="edited">0</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Centre: the timeline -->
+    <section id="feed-section">
+      <div class="feed__head">
+        <h1 class="feed__title">Your timeline</h1>
+        <span class="feed__count" id="feed-count"></span>
+      </div>
+      <div class="feed" id="feed"></div>
+    </section>
+
+    <!-- Right rail -->
+    <aside class="side">
+      <section class="panel">
+        <h2 class="side__title">Make it stick</h2>
+        <ul class="tips">
+          <li>Write the heading as an outcome, not a topic.</li>
+          <li>If a note has sat here a week untouched, it is probably a delete.</li>
+          <li>Edit ruthlessly. The second draft is where the thinking happens.</li>
+        </ul>
+      </section>
+    </aside>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

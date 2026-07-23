@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register — TaskMaster</title>
+  <meta name="description" content="Create your TaskMaster account and start capturing notes and tasks in one workspace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION (consistent with /home) ============ -->
+  <header class="nav">
+    <div class="shell nav__inner">
+      <a class="brand" href="/home">
+        <span class="brand__mark" aria-hidden="true">T</span>
+        TaskMaster
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link" href="/home">Home</a></li>
+        <li><a class="nav__link" href="/app/dashboard">Login</a></li>
+        <li><a class="nav__link nav__link--cta is-active" href="/register">Registration</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ BODY ============ -->
+  <main id="main" class="form-page">
+    <div class="shell form-layout">
+
+      <div class="form-aside">
+        <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Create account</span>
+        <h1 class="form-aside__title">Five fields, then you are <span class="mark mark--sun">writing</span>.</h1>
+        <p class="form-aside__lede">
+          We ask for the minimum needed to keep your notes yours. No credit card, no team invite flow,
+          no twelve-step onboarding tour.
+        </p>
+        <ul class="checklist">
+          <li><span aria-hidden="true">→</span> Your notes stay in your own workspace</li>
+          <li><span aria-hidden="true">→</span> Edit or delete anything you post, any time</li>
+          <li><span aria-hidden="true">→</span> Unsubscribe from every email in one click</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-card__title">Register</h2>
+        <p class="form-card__sub">Already registered? <a href="/app/dashboard" style="color: var(--cyan);">Sign in instead</a>.</p>
+
+        <form id="register-form" novalidate>
+          <label class="field">
+            <span class="field__label">Name</span>
+            <input class="field__input" type="text" name="name" id="reg-name"
+                   placeholder="Ada Lovelace" autocomplete="name" required
+                   aria-describedby="hint-name">
+            <span class="field__hint" id="hint-name" role="status"></span>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">Gender</span>
+              <input class="field__input" type="text" name="gender" id="reg-gender"
+                     placeholder="How you identify" list="gender-options" autocomplete="sex"
+                     aria-describedby="hint-gender">
+              <datalist id="gender-options">
+                <option value="Female"></option>
+                <option value="Male"></option>
+                <option value="Non-binary"></option>
+                <option value="Prefer not to say"></option>
+              </datalist>
+              <span class="field__hint" id="hint-gender" role="status">Optional. Free text.</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Age</span>
+              <input class="field__input" type="number" name="age" id="reg-age"
+                     placeholder="28" min="13" max="120" inputmode="numeric" required
+                     aria-describedby="hint-age">
+              <span class="field__hint" id="hint-age" role="status">13 or older.</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Email address</span>
+            <input class="field__input" type="email" name="email" id="reg-email"
+                   placeholder="you@example.com" autocomplete="email" required
+                   aria-describedby="hint-email">
+            <span class="field__hint" id="hint-email" role="status"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Password</span>
+            <input class="field__input" type="password" name="password" id="reg-password"
+                   placeholder="At least 8 characters" autocomplete="new-password" required
+                   aria-describedby="hint-password">
+            <span class="field__hint" id="hint-password" role="status">Use at least 8 characters.</span>
+          </label>
+
+          <div class="form-card__actions">
+            <button class="btn btn--primary btn--block" type="submit">Create account</button>
+          </div>
+        </form>
+
+        <div class="form-status" id="register-status" role="status"></div>
+
+        <p class="form-card__foot">
+          By registering you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER (consistent with /home) ============ -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="/home">
+            <span class="brand__mark" aria-hidden="true">T</span>
+            TaskMaster
+          </a>
+          <p class="footer__blurb">A notes and task workspace for people who would rather think than remember.</p>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Company</h4>
+          <ul class="footer__list">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blogs</a></li>
+            <li><a href="#">Press kit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Support</h4>
+          <ul class="footer__list">
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Help centre</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Newsletter</h4>
+          <p class="footer__blurb">One email a month on getting things out of your head and into writing.</p>
+          <form class="newsletter" data-newsletter novalidate>
+            <label class="skip-link" for="newsletter-email">Email address</label>
+            <input class="newsletter__input" id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+            <button class="btn btn--primary" type="submit">Sign up</button>
+          </form>
+          <p class="newsletter__note" data-newsletter-note role="status"></p>
+        </div>
+      </div>
+
+      <div class="footer__base">
+        <span>© 2026 TaskMaster. A demonstration project.</span>
+        <div class="footer__base-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/shell.js"></script>
+  <script src="/assets/js/register.js"></script>
+</body>
+</html>

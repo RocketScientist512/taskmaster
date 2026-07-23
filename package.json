@@ -1,0 +1,12 @@
+{
+  "name": "taskmaster",
+  "version": "1.0.0",
+  "description": "TaskMaster — a notes and task workspace. Static multi-page app with a timeline-style dashboard.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["notes", "tasks", "productivity"],
+  "license": "MIT"
+}
